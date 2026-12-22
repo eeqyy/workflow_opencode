@@ -2,36 +2,15 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A structured, token-efficient SDLC workflow skill for OpenCode. It guides an agent through seven phases, from problem framing to post-release monitoring, with clear gates and compact outputs.
+A structured, token-efficient SDLC workflow skill for OpenCode. It guides an agent through seven phases, from problem framing to post-release monitoring, with clear gates, reusable artifacts, and compact outputs.
 
-## Structure
+## Highlights
 
-```text
-workflow_opencode/
-├── SKILL.md
-├── README.md
-├── LICENSE
-├── CONTRIBUTING.md
-├── CHANGELOG.md
-├── package.json
-├── bin/
-│   └── workflow-opencode.js
-├── lib/
-│   └── install.js
-├── phases/
-│   ├── ideation.md
-│   ├── planning.md
-│   ├── modeling.md
-│   ├── construction.md
-│   ├── review.md
-│   ├── deployment.md
-│   └── monitoring.md
-├── references/
-│   ├── token-efficiency.md
-│   └── sdlc-template.md
-└── test/
-    └── install.test.js
-```
+- **Seven gated phases** — ideation, planning, modeling, construction, review, deployment, and monitoring.
+- **Consistent output** — a fixed 6-line report per phase.
+- **Lightweight artifact** — one `docs/sdlc.md` containing only active phase sections.
+- **Token-efficient** — rules for input, processing, tool use, artifacts, and output.
+- **Easy install** — npm/npx installer or manual git clone.
 
 ## Workflow
 
@@ -80,6 +59,20 @@ To update the global skill, run:
 npx workflow-opencode@latest install
 ```
 
+### npx from GitHub
+
+Install directly from the repository without the npm registry:
+
+```bash
+npx --yes github:eeqyy/workflow_opencode install
+```
+
+Project-only:
+
+```bash
+npx --yes github:eeqyy/workflow_opencode install --project
+```
+
 ### Manual install (git clone)
 
 Install globally:
@@ -121,6 +114,68 @@ Use the workflow_opencode skill to plan this app before we start coding.
 ```
 
 If the skill does not appear in a running session, run `/reload` in OpenCode.
+
+## Evaluation
+
+A controlled comparison was run with isolated subagent sessions. Each pair used the same prompt: one baseline without the skill, and one treatment using `workflow_opencode`. The final numbers below reflect the tightened artifact rules.
+
+### Test setup
+
+- **Scenario 1 — Planning:** design a habit tracker app for students, from problem framing through MVP planning.
+- **Scenario 2 — Review:** decide whether a Next.js todo app with a client-side API key, no tests, and optional login is ready to deploy.
+- **Measurement:** output lines, words, and bytes. Output size is used as a proxy for token use; billing token usage was not measured.
+- **Scope:** two scenarios and small sample size. This is a workflow comparison, not a full end-to-end app build benchmark.
+
+### Results
+
+| Scenario / metric | Without skill | With `workflow_opencode` | Change |
+| --- | ---: | ---: | ---: |
+| Planning — chat response | 100 lines · 1,234 words · 7,440 B | 13 lines · 148 words · 1,044 B | **-87% lines · -88% words · -86% bytes** |
+| Planning — artifact | none | 33 lines · 707 words · 4,524 B | added `docs/sdlc.md` |
+| Planning — total output | 1,234 words · 7,440 B | 855 words · 5,568 B | **-31% words · -25% bytes** |
+| Review — chat response | 8 lines · 284 words · 1,694 B | 6 lines · 86 words · 558 B | **-25% lines · -70% words · -67% bytes** |
+| Review — artifact | none | 8 lines · 117 words · 754 B | added `docs/sdlc.md` |
+| Review — total output | 284 words · 1,694 B | 203 words · 1,312 B | **-29% words · -23% bytes** |
+
+`B` = bytes. Total output includes the chat response plus `docs/sdlc.md`.
+
+### Key findings
+
+- **Consistent structure:** the skill always produced the same 6-line report and explicit `PASS`/`FAIL` gate.
+- **Reusable decisions:** the skill created `docs/sdlc.md`, while the baseline left decisions only in chat.
+- **Shorter chat:** planning responses were 88% shorter in words; review responses were 70% shorter.
+- **Modest total reduction:** total output dropped less because details moved into the artifact rather than being discarded.
+- **Correct gate behavior:** the review scenario failed the gate, blocked deployment, and routed fixes back to Phase 4.
+- **Artifact discipline:** after tightening the rules, the planning artifact dropped from 77 to 33 lines and the review artifact from 55 to 8 lines.
+
+## Project structure
+
+```text
+workflow_opencode/
+├── SKILL.md
+├── README.md
+├── LICENSE
+├── CONTRIBUTING.md
+├── CHANGELOG.md
+├── package.json
+├── bin/
+│   └── workflow-opencode.js
+├── lib/
+│   └── install.js
+├── phases/
+│   ├── ideation.md
+│   ├── planning.md
+│   ├── modeling.md
+│   ├── construction.md
+│   ├── review.md
+│   ├── deployment.md
+│   └── monitoring.md
+├── references/
+│   ├── token-efficiency.md
+│   └── sdlc-template.md
+└── test/
+    └── install.test.js
+```
 
 ## Design principles
 
