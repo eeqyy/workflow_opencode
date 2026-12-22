@@ -40,15 +40,51 @@ workflow_opencode/
 
 If a phase fails, the workflow returns to the phase that can fix the root cause. Deployment is blocked until Review passes.
 
-## Usage
+## Installation
 
-Place this folder in the global OpenCode skills directory:
+### Global install (recommended)
 
-```text
-~/.config/opencode/skills/workflow_opencode/
+Install the skill once and use it in every OpenCode project:
+
+```bash
+mkdir -p ~/.config/opencode/skills
+git clone https://github.com/eeqyy/workflow_opencode.git \
+  ~/.config/opencode/skills/workflow_opencode
 ```
 
-OpenCode discovers the skill automatically. Invoke it explicitly with `@workflow_opencode` or ask the agent to use the `workflow_opencode` skill.
+To update an existing installation:
+
+```bash
+git -C ~/.config/opencode/skills/workflow_opencode pull
+```
+
+### Project-only install
+
+Install the skill only for one project:
+
+```bash
+mkdir -p .opencode/skills
+git clone https://github.com/eeqyy/workflow_opencode.git \
+  .opencode/skills/workflow_opencode
+```
+
+## Activation
+
+OpenCode discovers skills from the global and project skill directories automatically. The skill is loaded on demand when it is relevant or explicitly invoked.
+
+Activate it explicitly with `@workflow_opencode` in a prompt:
+
+```text
+@workflow_opencode Plan and build a task management app for freelancers.
+```
+
+Or ask in natural language:
+
+```text
+Use the workflow_opencode skill to plan this app before we start coding.
+```
+
+If the skill does not appear in a running session, run `/reload` in OpenCode.
 
 ## Design principles
 
