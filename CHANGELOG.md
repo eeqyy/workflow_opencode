@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.1.0] - 2026-12-22
+
+### Added
+
+- npm package `workflow-opencode` with an installer CLI.
+- Global and project-only installation through `npx workflow-opencode install`.
+- Installer tests.
+
+### Changed
+
+- README now documents npm installation and activation.
+
 ## [1.0.0] - 2026-12-22
 
 ### Added

@@ -13,6 +13,11 @@ workflow_opencode/
 ├── LICENSE
 ├── CONTRIBUTING.md
 ├── CHANGELOG.md
+├── package.json
+├── bin/
+│   └── workflow-opencode.js
+├── lib/
+│   └── install.js
 ├── phases/
 │   ├── ideation.md
 │   ├── planning.md
@@ -21,9 +26,11 @@ workflow_opencode/
 │   ├── review.md
 │   ├── deployment.md
 │   └── monitoring.md
-└── references/
-    ├── token-efficiency.md
-    └── sdlc-template.md
+├── references/
+│   ├── token-efficiency.md
+│   └── sdlc-template.md
+└── test/
+    └── install.test.js
 ```
 
 ## Workflow
@@ -42,9 +49,40 @@ If a phase fails, the workflow returns to the phase that can fix the root cause.
 
 ## Installation
 
-### Global install (recommended)
+### npm (recommended)
 
-Install the skill once and use it in every OpenCode project:
+Requires Node.js 18 or newer.
+
+Global install:
+
+```bash
+npx workflow-opencode@latest install
+```
+
+Or install the CLI globally:
+
+```bash
+npm install -g workflow-opencode
+workflow-opencode install
+```
+
+Project-only install:
+
+```bash
+npx workflow-opencode@latest install --project
+```
+
+This copies the skill into `.opencode/skills/workflow_opencode/`.
+
+To update the global skill, run:
+
+```bash
+npx workflow-opencode@latest install
+```
+
+### Manual install (git clone)
+
+Install globally:
 
 ```bash
 mkdir -p ~/.config/opencode/skills
@@ -58,9 +96,7 @@ To update an existing installation:
 git -C ~/.config/opencode/skills/workflow_opencode pull
 ```
 
-### Project-only install
-
-Install the skill only for one project:
+Project-only install:
 
 ```bash
 mkdir -p .opencode/skills

@@ -18,6 +18,20 @@ Thanks for considering a contribution to `workflow_opencode`.
 - Do not add secrets, credentials, or private project information.
 - Test the workflow on a small example when changing phase logic or output format.
 
+## Development
+
+Run the installer tests:
+
+```bash
+npm test
+```
+
+Check the npm package contents before publishing:
+
+```bash
+npm pack --dry-run
+```
+
 ## Reporting issues
 
 Open an issue with:

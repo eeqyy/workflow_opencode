@@ -1,0 +1,41 @@
+{
+  "name": "workflow-opencode",
+  "version": "1.1.0",
+  "description": "Structured, token-efficient SDLC workflow skill for OpenCode, with an npm installer CLI.",
+  "license": "MIT",
+  "author": "eeqyy",
+  "homepage": "https://github.com/eeqyy/workflow_opencode#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eeqyy/workflow_opencode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/eeqyy/workflow_opencode/issues"
+  },
+  "keywords": [
+    "opencode",
+    "skill",
+    "sdlc",
+    "workflow",
+    "ai",
+    "developer-tools"
+  ],
+  "type": "module",
+  "bin": {
+    "workflow-opencode": "bin/workflow-opencode.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "phases",
+    "references",
+    "SKILL.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
