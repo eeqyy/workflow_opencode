@@ -56,7 +56,9 @@ Do not add greetings, filler, or a long explanation.
 
 - Default location: `docs/sdlc.md`.
 - If the project already has a documentation location, use it.
-- Create the file from `references/sdlc-template.md` only when it does not exist.
+- Copy only the current phase section from `references/sdlc-template.md` when that section does not exist yet.
+- Add a section only when its phase starts or completes. Never prefill future phases or leave empty phase headings.
+- Remove unused placeholder fields from the section you fill.
 - Record decisions, scope, acceptance criteria, blockers, and links only. Do not copy code, logs, chat history, or long explanations.
 - Create a separate file only when content is too large for one file, and link it from `docs/sdlc.md`.
 

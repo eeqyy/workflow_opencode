@@ -124,7 +124,7 @@ If the skill does not appear in a running session, run `/reload` in OpenCode.
 
 ## Design principles
 
-- Keep a single lightweight project artifact at `docs/sdlc.md`.
+- Keep a single lightweight project artifact at `docs/sdlc.md`, adding only sections for phases that have started.
 - Load only the current phase file.
 - Use a fixed 6-line report per phase.
 - Reduce token use in input, processing, tool calls, artifacts, and output.

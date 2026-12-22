@@ -30,6 +30,8 @@ Apply these rules in every phase. Optimize input, processing, tool use, artifact
 ## 4. Artifacts
 
 - Use one `docs/sdlc.md` per project by default.
+- Create it with only the current phase section. Never prefill future phases.
+- Add a new section only when its phase starts. Remove placeholder fields that are not used.
 - Update only the relevant section.
 - Record decisions, scope, acceptance criteria, blockers, and links only.
 - Do not copy source code, logs, chat history, or long explanations.

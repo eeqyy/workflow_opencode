@@ -1,6 +1,6 @@
-# App SDLC
+# App SDLC — Section Reference
 
-> Keep this file short. Record decisions only.
+> Reference only. Do not copy this whole file. Start `docs/sdlc.md` with only the section for the current phase, and add later sections only when those phases start. Remove unused placeholder fields.
 
 ## 1. Ideation & Problem Framing
 

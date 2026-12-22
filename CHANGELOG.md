@@ -13,6 +13,7 @@ All notable changes to this project are documented in this file.
 ### Changed
 
 - README now documents npm installation and activation.
+- Artifact instructions now create only the active phase section instead of copying empty future-phase sections.
 
 ## [1.0.0] - 2026-12-22
 
