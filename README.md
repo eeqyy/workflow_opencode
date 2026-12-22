@@ -1,5 +1,7 @@
 # workflow_opencode
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A structured, token-efficient SDLC workflow skill for OpenCode. It guides an agent through seven phases, from problem framing to post-release monitoring, with clear gates and compact outputs.
 
 ## Structure
@@ -8,6 +10,9 @@ A structured, token-efficient SDLC workflow skill for OpenCode. It guides an age
 workflow_opencode/
 ├── SKILL.md
 ├── README.md
+├── LICENSE
+├── CONTRIBUTING.md
+├── CHANGELOG.md
 ├── phases/
 │   ├── ideation.md
 │   ├── planning.md
@@ -52,3 +57,11 @@ OpenCode discovers the skill automatically. Invoke it explicitly with `@workflow
 - Use a fixed 6-line report per phase.
 - Reduce token use in input, processing, tool calls, artifacts, and output.
 - Keep instructions clear, consistent, and reusable across different apps.
+
+## Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
