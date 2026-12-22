@@ -98,6 +98,26 @@ If the skill does not appear in a running session, run `/reload` in OpenCode.
 
 Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
+## Contributors
+
+Thanks to everyone who contributes to this project.
+
+<a href="https://github.com/eeqyy/workflow_opencode/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=eeqyy/workflow_opencode" alt="Contributors" />
+</a>
+
+- [eeqyy](https://github.com/eeqyy) — creator and maintainer
+
+## Acknowledgements
+
+- [OpenCode](https://opencode.ai) — the agent platform and skill system this workflow is built for.
+- [OpenCode Skills documentation](https://opencode.ai/docs/skills) — reference for skill structure, discovery, and invocation.
+- Open source community conventions for licensing, changelogs, and contribution guides.
+
+## Disclaimer
+
+This is an independent community skill for OpenCode and is not affiliated with or endorsed by the OpenCode team.
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
