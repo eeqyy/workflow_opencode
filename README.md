@@ -1,5 +1,6 @@
 # workflow_opencode
 
+[![npm version](https://img.shields.io/npm/v/workflow-opencode.svg)](https://www.npmjs.com/package/workflow-opencode)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A structured, token-efficient SDLC workflow skill for OpenCode. It guides an agent through seven phases, from problem framing to post-release monitoring, with clear gates, reusable artifacts, and compact outputs.
